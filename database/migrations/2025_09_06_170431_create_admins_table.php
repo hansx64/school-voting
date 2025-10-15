@@ -15,7 +15,6 @@ class CreateAdminsTable extends Migration
             $table->string('first_name', 50);
             $table->string('last_name', 50);
             $table->dateTime('last_login')->nullable();
-            // Laravel helpful timestamps (created_at, updated_at)
             $table->timestamps();
         });
     }
