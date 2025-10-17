@@ -8,4 +8,27 @@ use Illuminate\Database\Eloquent\Model;
 class Position extends Model
 {
     use HasFactory;
+
+    protected $primaryKey = 'position_id';
+
+    protected $fillable = [
+        'election_id',
+        'title',
+        'description',
+    ];
+
+    public function election()
+    {
+        return $this->belongsTo(Election::class, 'election_id');
+    }
+
+    public function candidates()
+    {
+        return $this->hasMany(Candidate::class, 'position_id');
+    }
+
+    public function votes()
+    {
+        return $this->hasMany(Vote::class, 'position_id');
+    }
 }
